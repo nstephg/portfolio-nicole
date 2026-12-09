@@ -1,0 +1,128 @@
+---
+import DebugGrid from "./DebugGrid.astro";
+---
+
+<!-- Sección Trayectoria (#trayectoria): Timeline interactivo al scroll -->
+<section id="trayectoria" class="experience-sheet" aria-labelledby="trayectoria-heading">
+  <div class="experience-shell" data-lang-shell>
+    <DebugGrid />
+
+    <div class="experience-grid">
+      <!-- Columna izquierda (4 columnas, sticky en escritorio) -->
+      <div class="experience-intro">
+        <p class="about-eyebrow" data-i18n="exp.eyebrow">TRAYECTORIA</p>
+        <h2 id="trayectoria-heading" class="experience-headline" data-i18n="exp.headline">
+          Recorrido entre criterio visual e ingeniería.
+        </h2>
+        <p class="experience-subtext" data-i18n="exp.subtext">
+          Combino dirección visual, sistemas de diseño y desarrollo web para convertir ideas
+          en productos digitales listos para producción.
+        </p>
+
+        <div class="availability-card">
+          <span class="availability-dot-wrap" aria-hidden="true">
+            <span class="availability-dot-pulse"></span>
+            <span class="availability-dot"></span>
+          </span>
+          <p class="availability-text" data-i18n="exp.availability">
+            Disponible para nuevos proyectos.
+          </p>
+        </div>
+      </div>
+
+      <!-- Columna derecha (8 columnas) - Timeline vertical interactivo -->
+      <div class="experience-timeline-col">
+        <div class="timeline-wrap" data-timeline-wrap>
+          <div class="timeline-rail-base" aria-hidden="true"></div>
+          <div class="timeline-rail-progress" data-timeline-progress aria-hidden="true"></div>
+
+          <ol class="timeline-list">
+            <!-- Hito 1 -->
+            <li class="timeline-item" data-timeline-item>
+              <span class="timeline-node" aria-hidden="true"></span>
+              <div class="timeline-meta">
+                <span class="timeline-date" data-i18n="exp.item1Date">2026 - ACTUALIDAD</span>
+                <span class="timeline-sep" aria-hidden="true">/</span>
+                <span class="timeline-tag" data-i18n="exp.item1Tag">[EXPERIENCIA]</span>
+              </div>
+              <div class="timeline-header">
+                <h3 class="timeline-role" data-i18n="exp.item1Role">
+                  Desarrolladora Web Full-Stack &amp; UI
+                </h3>
+                <span class="timeline-org" data-i18n="exp.item1Org">
+                  Independiente / Rosemsas
+                </span>
+              </div>
+              <p class="timeline-desc" data-i18n="exp.item1Desc">
+                Diseño directo en navegador y desarrollo integral de aplicaciones web,
+                e-commerce y plataformas interactivas listas para producción.
+              </p>
+            </li>
+
+            <!-- Hito 2 -->
+            <li class="timeline-item" data-timeline-item>
+              <span class="timeline-node" aria-hidden="true"></span>
+              <div class="timeline-meta">
+                <span class="timeline-date" data-i18n="exp.item2Date">2026</span>
+                <span class="timeline-sep" aria-hidden="true">/</span>
+                <span class="timeline-tag" data-i18n="exp.item2Tag">[PASANTÍA]</span>
+              </div>
+              <div class="timeline-header">
+                <h3 class="timeline-role" data-i18n="exp.item2Role">
+                  Diseñadora Interactiva &amp; Web
+                </h3>
+                <span class="timeline-org" data-i18n="exp.item2Org">
+                  Imagina Colombia / Glowend
+                </span>
+              </div>
+              <p class="timeline-desc" data-i18n="exp.item2Desc">
+                Desarrollo de sistemas visuales, rediseño de landing pages, guías de marca y
+                arquitectura de prompts para flujos con IA.
+              </p>
+            </li>
+
+            <!-- Hito 3 -->
+            <li class="timeline-item" data-timeline-item>
+              <span class="timeline-node" aria-hidden="true"></span>
+              <div class="timeline-meta">
+                <span class="timeline-date" data-i18n="exp.item3Date">2024 - 2025</span>
+                <span class="timeline-sep" aria-hidden="true">/</span>
+                <span class="timeline-tag" data-i18n="exp.item3Tag">[EXPERIENCIA]</span>
+              </div>
+              <div class="timeline-header">
+                <h3 class="timeline-role" data-i18n="exp.item3Role">
+                  Desarrollo Web Full-Stack
+                </h3>
+                <span class="timeline-org" data-i18n="exp.item3Org">Proyectos Comerciales</span>
+              </div>
+              <p class="timeline-desc" data-i18n="exp.item3Desc">
+                Construcción de interfaces responsivas, optimización UX y desarrollo
+                full-stack con Tailwind CSS, JavaScript y Laravel.
+              </p>
+            </li>
+
+            <!-- Hito 4 -->
+            <li class="timeline-item" data-timeline-item>
+              <span class="timeline-node" aria-hidden="true"></span>
+              <div class="timeline-meta">
+                <span class="timeline-date" data-i18n="exp.item4Date">EN CURSO</span>
+                <span class="timeline-sep" aria-hidden="true">/</span>
+                <span class="timeline-tag" data-i18n="exp.item4Tag">[FORMACIÓN]</span>
+              </div>
+              <div class="timeline-header">
+                <h3 class="timeline-role" data-i18n="exp.item4Role">
+                  Diseño Interactivo y Multimedia
+                </h3>
+                <span class="timeline-org" data-i18n="exp.item4Org">Universidad del Tolima</span>
+              </div>
+              <p class="timeline-desc" data-i18n="exp.item4Desc">
+                Arquitectura de información, diseño de experiencias digitales, desarrollo
+                multimedia y bases en Blender.
+              </p>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

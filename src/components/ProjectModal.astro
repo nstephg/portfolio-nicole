@@ -1,0 +1,60 @@
+---
+/* Modal de Caso de Estudio para #proyectos */
+---
+
+<div
+  class="case-modal-overlay"
+  data-case-modal-overlay
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="case-modal-title"
+  aria-hidden="true"
+>
+  <div class="case-modal" data-case-modal>
+    <div class="case-modal__header">
+      <div class="case-modal__meta" data-modal-meta></div>
+      <button type="button" class="case-modal__close" data-modal-close>
+        <span data-i18n="projects.close">Cerrar</span>
+        <span class="case-modal__close-esc" aria-hidden="true">/ Esc</span>
+      </button>
+    </div>
+
+    <div class="case-modal__media">
+      <img data-modal-img src="" alt="" />
+    </div>
+
+    <h3 id="case-modal-title" class="case-modal__title" data-modal-title></h3>
+
+    <div class="case-modal__grid">
+      <div>
+        <p class="case-modal__label" data-i18n="projects.problemLabel">El problema</p>
+        <p class="case-modal__text" data-modal-problem></p>
+      </div>
+      <div>
+        <p class="case-modal__label" data-i18n="projects.solutionLabel">La solución</p>
+        <p class="case-modal__text" data-modal-solution></p>
+      </div>
+    </div>
+
+    <div class="case-modal__tech">
+      <p class="case-modal__label" data-i18n="projects.techLabel">Tecnologías utilizadas</p>
+      <p class="case-modal__tech-list" data-modal-tech></p>
+    </div>
+
+    <div class="case-modal__footer">
+      <button type="button" class="btn btn--secondary" data-modal-close-btn data-i18n="projects.close">
+        Cerrar
+      </button>
+      <a
+        href="#"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn--primary"
+        data-modal-live
+      >
+        <span data-i18n="projects.visitSite">Visitar sitio</span>
+        <span aria-hidden="true">&#8599;</span>
+      </a>
+    </div>
+  </div>
+</div>

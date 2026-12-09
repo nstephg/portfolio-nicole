@@ -1,0 +1,115 @@
+---
+import { Image } from "astro:assets";
+import DebugGrid from "./DebugGrid.astro";
+import portraitImg from "../assets/images/nicole-cervera.webp";
+---
+
+<!-- Sección Sobre mí (#sobre-mi): Lámina sólida elevada con presencia editorial -->
+<section id="sobre-mi" class="about-sheet" aria-labelledby="sobre-mi-eyebrow">
+  <div class="about-shell" data-lang-shell>
+    <DebugGrid />
+
+    <!-- Banda 1: Franja superior suiza -->
+    <div class="about-header-strip" data-anim-strip>
+      <p id="sobre-mi-eyebrow" class="about-eyebrow" data-i18n="about.eyebrow">SOBRE MÍ</p>
+      <span class="about-meta" data-i18n="about.meta">DISEÑO &amp; CÓDIGO</span>
+    </div>
+
+    <!-- Banda 2: Grilla editorial asimétrica (4 + 8 columnas) -->
+    <div class="about-editorial-grid">
+      <div class="about-portrait-col">
+        <figure class="about-portrait-frame">
+          <div class="about-portrait" data-about-portrait>
+            <Image
+              src={portraitImg}
+              alt="Retrato de Nicole Cervera"
+              loading="lazy"
+            />
+          </div>
+        </figure>
+      </div>
+
+      <div class="about-copy-col">
+        <p class="about-lead" data-i18n="about.lead" data-anim-headline>
+          Soy Nicole Cervera, diseñadora interactiva y desarrolladora full-stack. Me enfoco en
+          crear sitios y aplicaciones web donde la estética visual y el funcionamiento técnico se
+          construyen al mismo tiempo.
+        </p>
+        <p class="about-body" data-i18n="about.body" data-anim-fade>
+          En lugar de trabajar con prototipos estáticos aislados, diseño e itero directamente
+          en el navegador apoyada en flujos modernos de desarrollo web y bases de datos. Esto
+          permite entregas más ágiles, microinteracciones reales y total fidelidad visual.
+        </p>
+
+        <dl class="about-facts" data-anim-fade>
+          <div class="about-fact">
+            <dt class="about-fact__label" data-i18n="about.fact1Label">ENFOQUE</dt>
+            <dd class="about-fact__value" data-i18n="about.fact1Value">
+              Diseño directo en navegador
+            </dd>
+          </div>
+          <div class="about-fact">
+            <dt class="about-fact__label" data-i18n="about.fact2Label">ESPECIALIDAD</dt>
+            <dd class="about-fact__value" data-i18n="about.fact2Value">
+              Diseño UI &amp; Desarrollo Full-Stack
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+
+    <!-- Banda 3: Matriz suiza de proceso a 12 columnas -->
+    <div class="about-process-grid">
+      <div class="process-step" data-process-step>
+        <span class="process-step__index">01</span>
+        <h3 class="process-step__title" data-i18n="about.step1Title">
+          Identidad &amp; Estructura
+        </h3>
+        <p class="process-step__desc" data-i18n="about.step1Desc">
+          Definición visual, dirección de marca y arquitectura clara antes de construir.
+        </p>
+      </div>
+
+      <div class="process-step" data-process-step>
+        <span class="process-step__index">02</span>
+        <h3 class="process-step__title" data-i18n="about.step2Title">Diseño en Código</h3>
+        <p class="process-step__desc" data-i18n="about.step2Desc">
+          Construcción directa en navegador con Tailwind, JavaScript y prototipado interactivo
+          real.
+        </p>
+      </div>
+
+      <div class="process-step" data-process-step>
+        <span class="process-step__index">03</span>
+        <h3 class="process-step__title" data-i18n="about.step3Title">
+          Optimización &amp; Entrega
+        </h3>
+        <p class="process-step__desc" data-i18n="about.step3Desc">
+          Interfaces responsivas, rápidas y listas para producción en entornos web modernos.
+        </p>
+      </div>
+    </div>
+
+    <!-- Banda 4: Cierre discreto -->
+    <div class="about-closing">
+      <a href="#trayectoria" class="about-next-link">
+        <span data-i18n="about.nextLink">Explorar trayectoria</span>
+        <svg
+          class="about-next-link__arrow"
+          width="15"
+          height="15"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M5 12h14" />
+          <path d="m13 6 6 6-6 6" />
+        </svg>
+      </a>
+    </div>
+  </div>
+</section>

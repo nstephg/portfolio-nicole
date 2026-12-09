@@ -1,0 +1,117 @@
+---
+import DebugGrid from "./DebugGrid.astro";
+---
+
+<!-- Escenario Sticky del Hero con perspectiva 3D -->
+<section id="inicio" class="hero-stage" aria-label="Inicio">
+  <div class="hero-depth-scrim" data-hero-scrim aria-hidden="true"></div>
+
+  <div class="swiss-shell swiss-shell--hero" data-lang-shell data-hero-shell>
+    <DebugGrid />
+
+    <!-- Banda superior: Poster tipográfico asimétrico -->
+    <div class="swiss-poster">
+      <div class="swiss-eyebrow-cell reveal" style="--delay: 100ms">
+        <p class="hero-eyebrow" data-i18n="hero.eyebrow">
+          DISEÑO UI/UX &amp; DESARROLLO FULL-STACK
+        </p>
+      </div>
+
+      <h1 class="swiss-headline">
+        <span class="swiss-line-mask swiss-line-mask--top">
+          <span class="swiss-line-inner reveal-mask" style="--delay: 160ms" data-i18n="hero.line1">
+            Experiencias web
+          </span>
+        </span>
+        <span class="swiss-line-mask swiss-line-mask--offset">
+          <span class="swiss-line-inner reveal-mask" style="--delay: 260ms">
+            <span data-i18n="hero.line2">pensadas al detalle</span><span class="swiss-accent-period">.</span>
+          </span>
+        </span>
+      </h1>
+    </div>
+
+    <!-- Banda inferior: Retícula estructural de 3 columnas -->
+    <div class="swiss-matrix reveal" style="--delay: 380ms">
+      <!-- Columna 1: Propuesta de valor -->
+      <div class="swiss-cell swiss-cell--thesis">
+        <p class="hero-subtext" data-i18n="hero.subtext">
+          Diseño y desarrollo experiencias web de principio a fin: desde la arquitectura visual
+          hasta interfaces limpias, rápidas y listas para producción.
+        </p>
+      </div>
+
+      <!-- Columna 2: Pilares de ejecución (estáticos, no clicables) -->
+      <div class="swiss-cell swiss-cell--disciplines">
+        <ul class="discipline-list">
+          <li class="discipline-item">
+            <span data-i18n="hero.disc1">Diseño UI &amp; Sistemas Visuales</span>
+            <span class="discipline-tag" data-i18n="hero.disc1Tag">Figma / Prototipado</span>
+          </li>
+          <li class="discipline-item">
+            <span data-i18n="hero.disc2">Desarrollo Full-Stack &amp; Web</span>
+            <span class="discipline-tag" data-i18n="hero.disc2Tag">Tailwind / JS / Laravel</span>
+          </li>
+          <li class="discipline-item">
+            <span data-i18n="hero.disc3">Identidad &amp; Guías de Marca</span>
+            <span class="discipline-tag" data-i18n="hero.disc3Tag">Branding / Editorial</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Columna 3: Acciones principales -->
+      <div class="swiss-cell swiss-cell--actions">
+        <div class="hero-actions">
+          <a href="#proyectos" class="btn btn--primary">
+            <span data-i18n="hero.ctaPrimary">Ver proyectos</span>
+            <svg
+              class="btn__arrow"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M5 12h14" />
+              <path d="m13 6 6 6-6 6" />
+            </svg>
+          </a>
+
+          <a href="#cv" class="btn btn--secondary" data-i18n="hero.ctaSecondary">Descargar CV</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Indicador de scroll discreto abajo a la derecha -->
+  <a
+    href="#sobre-mi"
+    class="hero-scroll-cue"
+    data-scroll-cue
+    aria-label="Deslizar hacia Sobre mí"
+  >
+    <span class="hero-scroll-cue__label" data-i18n="hero.scrollCue">DESLIZA</span>
+    <span class="hero-scroll-cue__track" aria-hidden="true">
+      <span class="hero-scroll-cue__pulse"></span>
+    </span>
+    <svg
+      class="hero-scroll-cue__arrow"
+      width="13"
+      height="13"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M12 5v14" />
+      <path d="m18 13-6 6-6-6" />
+    </svg>
+  </a>
+</section>

@@ -1,0 +1,293 @@
+---
+import DebugGrid from "./DebugGrid.astro";
+---
+
+<!-- Sección Contacto (#contacto): Información directa y formulario inteligente -->
+<section id="contacto" class="contact-sheet" aria-labelledby="contacto-heading">
+  <div class="contact-shell" data-lang-shell>
+    <DebugGrid />
+
+    <div class="contact-grid">
+      <!-- Columna izquierda (5 columnas): Información y canales directos -->
+      <div class="contact-info-col">
+        <p class="about-eyebrow" data-i18n="contact.eyebrow">CONTACTO</p>
+        <h2 id="contacto-heading" class="contact-headline" data-i18n="contact.headline">
+          Iniciemos una conversación sobre tu proyecto.
+        </h2>
+        <p class="contact-subtext" data-i18n="contact.subtext">
+          Cuéntame qué necesitas construir o rediseñar. Respondo en menos de 24 horas con los
+          siguientes pasos.
+        </p>
+
+        <!-- Botón interactivo de correo -->
+        <button
+          type="button"
+          class="contact-email-btn"
+          data-copy-email="cerveranicole48@gmail.com"
+          aria-label="Copiar correo electrónico"
+        >
+          <span class="contact-email-address">cerveranicole48@gmail.com</span>
+          <span class="contact-email-status" data-copy-status data-i18n="contact.copyLabel">
+            COPIAR
+          </span>
+        </button>
+
+        <!-- Enlaces directos separados por hairlines -->
+        <ul class="contact-channels">
+          <li class="contact-channel-item">
+            <a
+              href="https://wa.me/573174970432"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="contact-channel-link"
+            >
+              <span>WhatsApp</span>
+              <span class="contact-channel-meta">
+                <span class="contact-channel-handle" data-i18n="contact.whatsappMeta">
+                  Mensaje directo
+                </span>
+                <span class="contact-channel-arrow" aria-hidden="true">&#8599;</span>
+              </span>
+            </a>
+          </li>
+          <li class="contact-channel-item">
+            <a
+              href="https://www.instagram.com/nicole.c.dev/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="contact-channel-link"
+            >
+              <span>Instagram</span>
+              <span class="contact-channel-meta">
+                <span class="contact-channel-handle">@nicole.c.dev</span>
+                <span class="contact-channel-arrow" aria-hidden="true">&#8599;</span>
+              </span>
+            </a>
+          </li>
+        </ul>
+
+        <p class="contact-location" data-i18n="contact.location">
+          Ibagué, Colombia · Trabajo remoto
+        </p>
+      </div>
+
+      <!-- Columna derecha (7 columnas): Formulario inteligente -->
+      <div class="contact-form-col">
+        <div class="contact-form-card">
+          <form
+            action="https://formspree.io/f/mdanvjrw"
+            method="POST"
+            class="contact-form"
+            data-contact-form
+            novalidate
+          >
+            <input
+              type="text"
+              name="_gotcha"
+              tabindex="-1"
+              autocomplete="off"
+              style="display:none !important"
+              aria-hidden="true"
+            />
+            <!-- Selector de servicio de interés -->
+            <div class="form-group">
+              <span class="form-label" id="contact-service-label" data-i18n="contact.serviceLabel">
+                Servicio de interés
+              </span>
+              <input
+                type="hidden"
+                name="servicio"
+                value="sitios-web-landing"
+                data-selected-service-input
+              />
+              <div
+                class="service-selector-grid"
+                role="group"
+                aria-labelledby="contact-service-label"
+              >
+                <button
+                  type="button"
+                  class="service-option-btn is-active"
+                  data-service-option="sitios-web-landing"
+                  aria-pressed="true"
+                  data-i18n="contact.serviceWeb"
+                >
+                  Sitios Web &amp; Landing
+                </button>
+                <button
+                  type="button"
+                  class="service-option-btn"
+                  data-service-option="ecommerce-aplicaciones"
+                  aria-pressed="false"
+                  data-i18n="contact.serviceEcommerce"
+                >
+                  E-commerce &amp; Web Apps
+                </button>
+                <button
+                  type="button"
+                  class="service-option-btn"
+                  data-service-option="rediseno-modernizacion"
+                  aria-pressed="false"
+                  data-i18n="contact.serviceRedesign"
+                >
+                  Rediseño Web
+                </button>
+                <button
+                  type="button"
+                  class="service-option-btn"
+                  data-service-option="identidad-3d"
+                  aria-pressed="false"
+                  data-i18n="contact.serviceIdentity"
+                >
+                  Identidad &amp; Marca
+                </button>
+                <button
+                  type="button"
+                  class="service-option-btn"
+                  data-service-option="otro"
+                  aria-pressed="false"
+                  data-i18n="contact.serviceOther"
+                >
+                  Otro
+                </button>
+              </div>
+            </div>
+
+            <!-- Nombre y Correo electrónico -->
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="contact-name" class="form-label" data-i18n="contact.nameLabel">
+                  Nombre
+                </label>
+                <input
+                  id="contact-name"
+                  name="nombre"
+                  type="text"
+                  class="form-input"
+                  autocomplete="name"
+                  required
+                  placeholder="Tu nombre o empresa"
+                  data-i18n-placeholder="contact.namePlaceholder"
+                />
+                <p class="form-error" data-error-for="nombre" aria-live="polite"></p>
+              </div>
+
+              <div class="form-group">
+                <label for="contact-email" class="form-label" data-i18n="contact.emailLabel">
+                  Correo electrónico
+                </label>
+                <input
+                  id="contact-email"
+                  name="correo"
+                  type="email"
+                  class="form-input"
+                  autocomplete="email"
+                  required
+                  placeholder="nombre@empresa.com"
+                  data-i18n-placeholder="contact.emailPlaceholder"
+                />
+                <p class="form-error" data-error-for="correo" aria-live="polite"></p>
+              </div>
+            </div>
+
+            <!-- Presupuesto estimado (opcional) -->
+            <div class="form-group">
+              <label for="contact-budget" class="form-label">
+                <span data-i18n="contact.budgetLabel">Presupuesto estimado</span>
+                <span class="form-label-optional" data-i18n="contact.budgetOptional">
+                  (opcional)
+                </span>
+              </label>
+              <div class="form-select-wrap">
+                <select id="contact-budget" name="presupuesto" class="form-select">
+                  <option value="a-definir" data-i18n="contact.budgetTbd">A definir</option>
+                  <option value="menos-500">&lt; $500 USD</option>
+                  <option value="500-1500">$500 - $1,500 USD</option>
+                  <option value="mas-1500">&gt; $1,500 USD</option>
+                </select>
+                <svg
+                  class="form-select-chevron"
+                  width="15"
+                  height="15"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </div>
+            </div>
+
+            <!-- Detalles del proyecto -->
+            <div class="form-group">
+              <label for="contact-details" class="form-label" data-i18n="contact.detailsLabel">
+                Detalles del proyecto
+              </label>
+              <textarea
+                id="contact-details"
+                name="detalles"
+                class="form-textarea"
+                rows="4"
+                required
+                data-contact-details
+              ></textarea>
+              <p class="form-error" data-error-for="detalles" aria-live="polite"></p>
+            </div>
+
+            <div class="form-footer">
+              <button
+                type="submit"
+                class="btn btn--primary form-submit-btn"
+                data-contact-submit
+              >
+                <span data-submit-label data-i18n="contact.submitCta">Enviar mensaje</span>
+                <svg
+                  class="btn__arrow"
+                  width="15"
+                  height="15"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M5 12h14" />
+                  <path d="m13 6 6 6-6 6" />
+                </svg>
+              </button>
+              <p class="form-response-note" data-i18n="contact.responseNote">
+                Respuesta en &lt; 24 h
+              </p>
+            </div>
+            <p class="form-error" data-error-for="form" aria-live="polite"></p>
+          </form>
+
+          <!-- Estado de confirmación visual al enviar -->
+          <div class="contact-success" data-contact-success role="status" aria-live="polite">
+            <p class="contact-success__eyebrow" data-i18n="contact.successEyebrow">
+              MENSAJE RECIBIDO
+            </p>
+            <h3 class="contact-success__title" data-i18n="contact.successTitle">
+              Gracias por escribir, te responderé muy pronto.
+            </h3>
+            <p class="contact-success__desc" data-contact-success-desc></p>
+            <button
+              type="button"
+              class="contact-success__reset"
+              data-contact-reset
+              data-i18n="contact.successReset"
+            >
+              Enviar otro mensaje
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

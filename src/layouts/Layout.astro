@@ -1,0 +1,71 @@
+---
+import "../styles/global.css";
+import CoffeeCanvas from "../components/CoffeeCanvas.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import ProjectModal from "../components/ProjectModal.astro";
+import DebugToast from "../components/DebugToast.astro";
+
+interface Props {
+  title?: string;
+}
+
+const { title = "Nicole Cervera - Diseño UI/UX y Desarrollo Full-Stack" } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+---
+
+<!doctype html>
+<html lang="es" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
+    <link rel="icon" href={`${base}/favicon.ico`} />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+
+    <link rel="icon" type="image/png" href={`${base}/favicon.png`} />
+
+    <!-- Google Fonts: Bricolage Grotesque, Plus Jakarta Sans y JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Previene parpadeo de tema antes de hidratar módulos -->
+    <script is:inline>
+      try {
+        const storedTheme = localStorage.getItem("nc-theme");
+        if (storedTheme === "light" || storedTheme === "dark") {
+          document.documentElement.setAttribute("data-theme", storedTheme);
+        }
+      } catch (_) {}
+    </script>
+  </head>
+  <body>
+    <!-- Centinela superior para ocultar el indicador de scroll vía IntersectionObserver -->
+    <div
+      data-scroll-sentinel
+      style="position: absolute; top: 0; left: 0; width: 1px; height: 80px; pointer-events: none"
+      aria-hidden="true"
+    ></div>
+
+    <CoffeeCanvas />
+    <Header />
+
+    <!-- Contenido principal: .hero-stage y #sobre-mi comparten padre para sticky -->
+    <main>
+      <slot />
+    </main>
+
+    <Footer />
+    <ProjectModal />
+    <DebugToast />
+
+    <script>
+      import "../scripts/main";
+    </script>
+  </body>
+</html>

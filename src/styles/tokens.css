@@ -1,0 +1,113 @@
+/* ==========================================================================
+   1. DESIGN TOKENS (MODO OSCURO POR DEFECTO: ESPRESSO TOSTADO Y CREMA)
+   ========================================================================== */
+:root {
+  --font-display: "Bricolage Grotesque", system-ui, -apple-system, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Superficies - Dark Default */
+  --surface-base: #0b0908;
+  --surface-raised: #161210;
+  --surface-sheet: #110e0c;
+  --surface-header: rgba(16, 13, 11, 0.72);
+  --surface-header-solid: #14100e;
+  --surface-scrim: rgba(18, 14, 12, 0.52);
+  --contact-card-bg: rgba(255, 255, 255, 0.02);
+  --input-bg: rgba(255, 255, 255, 0.03);
+  --input-placeholder: #9c9187;
+
+  /* Tipografia */
+  --text-primary: #f7f4ef;
+  --text-secondary: #b9afa6;
+  --text-muted: #8a7f76;
+
+  /* Acento Espresso / Crema */
+  --accent-roast: #643d29;
+  --accent-crema: #c99263;
+  --accent-crema-soft: rgba(201, 146, 99, 0.16);
+
+  /* Bordes y sombras */
+  --border-subtle: rgba(247, 244, 239, 0.11);
+  --border-nav-cta: rgba(247, 244, 239, 0.2);
+  --border-strong: rgba(201, 146, 99, 0.34);
+  --switch-thumb-bg: rgba(201, 146, 99, 0.2);
+  --switch-thumb-border: rgba(201, 146, 99, 0.32);
+  --header-refraction: rgba(255, 255, 255, 0.08);
+  --header-shadow: 0 18px 48px rgba(0, 0, 0, 0.48);
+  --sheet-shadow: 0 -24px 64px rgba(0, 0, 0, 0.62);
+  --hero-recede-scrim: rgba(7, 5, 4, 0.68);
+
+  /* Scrollbar */
+  --scrollbar-track: #0f0c0a;
+  --scrollbar-thumb: rgba(201, 146, 99, 0.36);
+  --scrollbar-thumb-hover: rgba(201, 146, 99, 0.65);
+
+  /* CTA principal */
+  --cta-bg: #f7f4ef;
+  --cta-bg-hover: #e8ded2;
+  --cta-text: #120d0a;
+
+  /* Tokens del isotipo gato */
+  --cat-silhouette: #f7f4ef;
+  --cat-cutout: #14100e;
+  --cat-cone: #c99263;
+
+  /* Guia de Modo Debugging */
+  --debug-line: rgba(201, 146, 99, 0.36);
+  --debug-fill: rgba(201, 146, 99, 0.045);
+
+  /* Radios y curvas de movimiento */
+  --radius-panel: 18px;
+  --radius-pill: 9999px;
+  --motion-instant: 240ms;
+  --motion-fast: 360ms;
+  --motion-normal: 480ms;
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Modo Claro: Leche Vaporizada y Cortado */
+:root[data-theme="light"] {
+  --surface-base: #f6f4f1;
+  --surface-raised: #ede7df;
+  --surface-sheet: #f3efe9;
+  --surface-header: rgba(246, 244, 241, 0.78);
+  --surface-header-solid: #f3efe9;
+  --surface-scrim: rgba(246, 244, 241, 0.66);
+  --contact-card-bg: rgba(23, 18, 15, 0.025);
+  --input-bg: rgba(255, 255, 255, 0.62);
+  --input-placeholder: #6e6157;
+
+  --text-primary: #17120f;
+  --text-secondary: #534840;
+  --text-muted: #786a60;
+
+  --accent-roast: #643d29;
+  --accent-crema: #7c492c;
+  --accent-crema-soft: rgba(124, 73, 44, 0.12);
+
+  --border-subtle: rgba(23, 18, 15, 0.12);
+  --border-nav-cta: rgba(23, 18, 15, 0.22);
+  --border-strong: rgba(100, 61, 41, 0.36);
+  --switch-thumb-bg: rgba(124, 73, 44, 0.15);
+  --switch-thumb-border: rgba(100, 61, 41, 0.28);
+  --header-refraction: rgba(255, 255, 255, 0.75);
+  --header-shadow: 0 18px 44px rgba(45, 28, 18, 0.12);
+  --sheet-shadow: 0 -20px 56px rgba(45, 28, 18, 0.12);
+  --hero-recede-scrim: rgba(246, 244, 241, 0.65);
+
+  --scrollbar-track: #efeae2;
+  --scrollbar-thumb: rgba(124, 73, 44, 0.34);
+  --scrollbar-thumb-hover: rgba(124, 73, 44, 0.6);
+
+  --cta-bg: #17120f;
+  --cta-bg-hover: #35241b;
+  --cta-text: #f7f4ef;
+
+  --cat-silhouette: #17120f;
+  --cat-cutout: #f3efe9;
+  --cat-cone: #643d29;
+
+  --debug-line: rgba(100, 61, 41, 0.34);
+  --debug-fill: rgba(100, 61, 41, 0.045);
+}

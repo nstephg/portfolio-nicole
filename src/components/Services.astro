@@ -1,0 +1,152 @@
+---
+import DebugGrid from "./DebugGrid.astro";
+
+const services = [
+  {
+    index: "01",
+    panelId: "service-panel-01",
+    requestId: "sitios-web-landing",
+    isOpen: true,
+    scopeKey: "services.item1Scope",
+    scopeDefault: "DISEÑO + CÓDIGO",
+    titleKey: "services.item1Title",
+    titleDefault: "Sitios Web & Landing Pages a Medida",
+    descKey: "services.item1Desc",
+    descDefault:
+      "Diseño directo en navegador y desarrollo web de sitios corporativos o páginas de lanzamiento rápidas, responsivas y con identidad propia.",
+    deliverablesKey: "services.item1Deliverables",
+    deliverablesDefault:
+      "Arquitectura visual · Desarrollo en Tailwind / JS / Next.js · SEO técnico y despliegue.",
+  },
+  {
+    index: "02",
+    panelId: "service-panel-02",
+    requestId: "ecommerce-aplicaciones",
+    isOpen: false,
+    scopeKey: "services.item2Scope",
+    scopeDefault: "FULL-STACK",
+    titleKey: "services.item2Title",
+    titleDefault: "E-commerce & Aplicaciones Web",
+    descKey: "services.item2Desc",
+    descDefault:
+      "Construcción de tiendas online con filtros dinámicos, catálogos administrables y plataformas interactivas conectadas a bases de datos.",
+    deliverablesKey: "services.item2Deliverables",
+    deliverablesDefault:
+      "Interfaz de usuario · Backend con PHP / Laravel o Supabase · Optimización de rendimiento.",
+  },
+  {
+    index: "03",
+    panelId: "service-panel-03",
+    requestId: "rediseno-modernizacion",
+    isOpen: false,
+    scopeKey: "services.item3Scope",
+    scopeDefault: "UI / RENDIMIENTO",
+    titleKey: "services.item3Title",
+    titleDefault: "Rediseño Web & Modernización",
+    descKey: "services.item3Desc",
+    descDefault:
+      "Transformación de sitios web desactualizados o lentos en interfaces claras, actuales y estructuradas para convertir mejor.",
+    deliverablesKey: "services.item3Deliverables",
+    deliverablesDefault:
+      "Auditoría visual y UX · Nueva dirección de interfaz · Código limpio y responsivo.",
+  },
+  {
+    index: "04",
+    panelId: "service-panel-04",
+    requestId: "identidad-3d",
+    isOpen: false,
+    scopeKey: "services.item4Scope",
+    scopeDefault: "MARCA / UI",
+    titleKey: "services.item4Title",
+    titleDefault: "Identidad Visual & Sistemas de Marca",
+    descKey: "services.item4Desc",
+    descDefault:
+      "Sistemas visuales coherentes, guías de uso de marca y dirección estética para destacar productos digitales.",
+    deliverablesKey: "services.item4Deliverables",
+    deliverablesDefault:
+      "Identidad y sistema visual · Manual de marca · Kit de recursos digitales.",
+  },
+];
+---
+
+<!-- Sección Servicios (#servicios): Lista Acordeón Interactiva -->
+<section id="servicios" class="services-sheet" aria-labelledby="servicios-heading">
+  <div class="services-shell" data-lang-shell>
+    <DebugGrid />
+
+    <!-- Franja superior suiza -->
+    <div class="about-header-strip">
+      <p class="about-eyebrow" data-i18n="services.eyebrow">SERVICIOS</p>
+      <span class="about-meta" data-i18n="services.meta">SOLUCIONES &amp; ENTREGABLES</span>
+    </div>
+
+    <h2 id="servicios-heading" class="services-headline" data-i18n="services.headline">
+      Cómo podemos trabajar juntos.
+    </h2>
+
+    <!-- Lista Acordeón Interactiva -->
+    <div class="services-accordion" data-services-accordion>
+      {
+        services.map((service) => (
+          <article class={`service-row ${service.isOpen ? "is-open" : ""}`} data-service-row>
+            <h3 class="service-row__heading">
+              <button
+                type="button"
+                class="service-row__trigger"
+                aria-expanded={service.isOpen ? "true" : "false"}
+                aria-controls={service.panelId}
+                data-service-trigger
+              >
+                <span class="service-row__mobile-meta">
+                  <span class="service-row__index">{service.index}</span>
+                  <span class="service-row__scope" data-i18n={service.scopeKey}>
+                    {service.scopeDefault}
+                  </span>
+                </span>
+                <span class="service-row__title" data-i18n={service.titleKey}>
+                  {service.titleDefault}
+                </span>
+                <span class="service-row__toggle" aria-hidden="true" />
+              </button>
+            </h3>
+            <div id={service.panelId} class="service-row__panel">
+              <div class="service-row__panel-inner">
+                <div class="service-row__content">
+                  <div class="service-row__body">
+                    <p class="service-row__desc" data-i18n={service.descKey}>
+                      {service.descDefault}
+                    </p>
+                    <div class="service-row__deliverables">
+                      <span
+                        class="service-row__deliverables-label"
+                        data-i18n="services.deliverablesLabel"
+                      >
+                        Entregables
+                      </span>
+                      <p
+                        class="service-row__deliverables-text"
+                        data-i18n={service.deliverablesKey}
+                      >
+                        {service.deliverablesDefault}
+                      </p>
+                    </div>
+                  </div>
+                  <div class="service-row__cta-wrap">
+                    <a
+                      href="#contacto"
+                      class="service-request-link"
+                      data-request-service={service.requestId}
+                    >
+                      <span data-i18n="services.requestCta">Solicitar este servicio</span>
+                      <span class="service-request-link__arrow" aria-hidden="true">&#8594;</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

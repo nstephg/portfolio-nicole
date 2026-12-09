@@ -1,0 +1,86 @@
+---
+import DebugGrid from "./DebugGrid.astro";
+---
+
+<!-- Sección Proyectos (#proyectos): Split View Interactivo -->
+<section id="proyectos" class="projects-sheet" aria-labelledby="proyectos-heading">
+  <div class="projects-shell" data-lang-shell>
+    <DebugGrid />
+
+    <!-- Franja superior suiza -->
+    <div class="about-header-strip">
+      <p class="about-eyebrow" data-i18n="projects.eyebrow">PROYECTOS</p>
+      <span class="about-meta" data-i18n="projects.meta">TRABAJO SELECCIONADO</span>
+    </div>
+
+    <h2 id="proyectos-heading" class="projects-headline" data-i18n="projects.headline">
+      Proyectos construidos de la idea a producción.
+    </h2>
+
+    <!-- Barra de filtros minimalista -->
+    <div class="projects-filters" role="tablist" aria-label="Filtrar proyectos">
+      <button
+        type="button"
+        class="project-filter-btn is-active"
+        role="tab"
+        aria-selected="true"
+        data-filter="all"
+        data-i18n="projects.filterAll"
+      >
+        Todos
+      </button>
+      <button
+        type="button"
+        class="project-filter-btn"
+        role="tab"
+        aria-selected="false"
+        data-filter="web"
+        data-i18n="projects.filterWeb"
+      >
+        Web &amp; Apps
+      </button>
+      <button
+        type="button"
+        class="project-filter-btn"
+        role="tab"
+        aria-selected="false"
+        data-filter="ecommerce"
+        data-i18n="projects.filterEcommerce"
+      >
+        E-commerce
+      </button>
+    </div>
+
+    <!-- Layout Split View (5 cols lista + 7 cols visor sticky) -->
+    <div class="projects-split">
+      <div class="projects-list-col" data-projects-list></div>
+
+      <div class="projects-viewer-col">
+        <div
+          class="project-viewer-frame"
+          data-viewer-frame
+          role="button"
+          tabindex="0"
+          aria-label="Abrir caso de estudio"
+        >
+          <img
+            class="project-viewer-img"
+            data-viewer-img
+            src=""
+            alt=""
+            loading="lazy"
+          />
+          <div class="project-viewer-scrim" aria-hidden="true"></div>
+          <span class="project-viewer-badge" data-viewer-badge></span>
+          <div class="project-viewer-bar">
+            <p class="project-viewer-title" data-viewer-title></p>
+            <button type="button" class="project-viewer-cta" data-viewer-cta>
+              <span data-i18n="projects.viewCase">Ver caso de estudio</span>
+              <span class="project-viewer-cta__arrow" aria-hidden="true">&#8594;</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

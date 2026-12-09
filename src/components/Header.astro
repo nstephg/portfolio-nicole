@@ -1,0 +1,130 @@
+---
+/* Header flotante moderno (Glass Pill) con isotipo gato interactivo y cajón móvil */
+---
+
+<div class="site-header-wrap">
+  <header class="site-header" aria-label="Navegación principal">
+    <!-- Izquierda: Isotipo Gato y Nombre -->
+    <button
+      type="button"
+      class="brand-trigger"
+      data-cat-logo
+      aria-pressed="false"
+      aria-label="Nicole Cervera, ir al inicio o doble clic para mostrar retícula"
+    >
+      <svg
+        class="nc-cat-svg"
+        viewBox="0 0 140 124"
+        xmlns="http://www.w3.org/2000/svg"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <g class="nc-cat__cone" aria-hidden="true">
+          <ellipse class="nc-cat__cone-rim" cx="70" cy="60" rx="60" ry="50" />
+          <ellipse class="nc-cat__cone-dash" cx="70" cy="62" rx="49" ry="40" />
+          <path
+            class="nc-cat__cone-rib"
+            d="M70 35 L70 10 M44 26 L24 27 M96 26 L116 27 M28 60 L10 60 M112 60 L130 60 M34 86 L22 92 M106 86 L118 92"
+          />
+        </g>
+
+        <path
+          class="nc-cat__silhouette"
+          d="M70 35 C76 35 81 36 84 37 L97 21 C100 17 106 19 106 25 L107 49 C113 58 114 71 108 81 C101 92 87 96 70 96 C53 96 39 92 32 81 C26 71 27 58 33 49 L34 25 C34 19 40 17 43 21 L56 37 C59 36 64 35 70 35 Z"
+        />
+
+        <g class="nc-cat__eyes-zen">
+          <rect x="42" y="64.75" width="20" height="4.5" rx="2.25" />
+          <rect x="78" y="64.75" width="20" height="4.5" rx="2.25" />
+        </g>
+
+        <g class="nc-cat__eyes-open">
+          <ellipse class="nc-cat__socket" cx="52" cy="67" rx="13.5" ry="15" />
+          <ellipse class="nc-cat__socket" cx="88" cy="67" rx="13.5" ry="15" />
+          <ellipse class="nc-cat__pupil" cx="52" cy="67" rx="5.2" ry="6.4" />
+          <ellipse class="nc-cat__pupil" cx="88" cy="67" rx="5.2" ry="6.4" />
+        </g>
+
+        <g class="nc-cat__cone" aria-hidden="true">
+          <path class="nc-cat__cone-collar" d="M46 95 Q70 109 94 95" />
+          <path class="nc-cat__cone-rib" d="M46 95 L40 106 M70 102 L70 110 M94 95 L100 106" />
+          <circle class="nc-cat__cone-snap" cx="104" cy="94" r="2.3" />
+          <circle class="nc-cat__cone-snap" cx="112" cy="84" r="2.3" />
+        </g>
+      </svg>
+      <span class="brand-wordmark">Nicole Cervera</span>
+    </button>
+
+    <!-- Centro: Secciones del portafolio -->
+    <nav class="header-nav" data-nav aria-label="Secciones">
+      <span class="nav-highlight" data-nav-highlight aria-hidden="true"></span>
+      <a href="#sobre-mi" class="nav-link" data-i18n="nav.about">Sobre mí</a>
+      <a href="#habilidades" class="nav-link" data-i18n="nav.skills">Habilidades</a>
+      <a href="#proyectos" class="nav-link" data-i18n="nav.projects">Proyectos</a>
+      <a href="#trayectoria" class="nav-link" data-i18n="nav.experience">Trayectoria</a>
+      <a href="#servicios" class="nav-link" data-i18n="nav.services">Servicios</a>
+    </nav>
+
+    <!-- Derecha: Selector de idioma + tema + CTA + Menú móvil -->
+    <div class="header-actions">
+      <button
+        type="button"
+        class="lang-toggle"
+        data-lang-toggle
+        data-lang="es"
+        aria-label="Cambiar idioma a inglés"
+      >
+        <span class="lang-toggle__thumb" aria-hidden="true"></span>
+        <span class="lang-toggle__opt is-active" data-lang-opt="es">ES</span>
+        <span class="lang-toggle__opt" data-lang-opt="en">EN</span>
+      </button>
+
+      <button
+        type="button"
+        class="theme-toggle"
+        data-theme-toggle
+        aria-label="Cambiar a modo claro"
+        aria-pressed="false"
+      >
+        <span class="theme-toggle__thumb" aria-hidden="true"></span>
+        <span class="theme-toggle__slot theme-toggle__slot--moon" aria-hidden="true">
+          <svg class="theme-icon" viewBox="0 0 24 24">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z" />
+          </svg>
+        </span>
+        <span class="theme-toggle__slot theme-toggle__slot--sun" aria-hidden="true">
+          <svg class="theme-icon" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4" />
+            <path
+              d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
+            />
+          </svg>
+        </span>
+      </button>
+
+      <a href="#contacto" class="nav-cta" data-i18n="nav.contact">Contacto</a>
+
+      <button
+        type="button"
+        class="mobile-menu-btn"
+        data-mobile-toggle
+        aria-expanded="false"
+        aria-controls="mobile-drawer"
+        aria-label="Abrir menú de navegación"
+      >
+        <span class="mobile-menu-btn__line"></span>
+        <span class="mobile-menu-btn__line"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Cajón móvil desplegable -->
+  <nav id="mobile-drawer" class="mobile-drawer" data-mobile-drawer aria-label="Menú móvil">
+    <a href="#sobre-mi" class="mobile-drawer__link" data-i18n="nav.about">Sobre mí</a>
+    <a href="#habilidades" class="mobile-drawer__link" data-i18n="nav.skills">Habilidades</a>
+    <a href="#proyectos" class="mobile-drawer__link" data-i18n="nav.projects">Proyectos</a>
+    <a href="#trayectoria" class="mobile-drawer__link" data-i18n="nav.experience">Trayectoria</a>
+    <a href="#servicios" class="mobile-drawer__link" data-i18n="nav.services">Servicios</a>
+    <a href="#contacto" class="mobile-drawer__cta" data-i18n="nav.contact">Contacto</a>
+  </nav>
+</div>
