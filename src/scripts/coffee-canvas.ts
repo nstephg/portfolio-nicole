@@ -27,7 +27,11 @@ function initWebGLCoffee(canvas: HTMLCanvasElement): boolean {
   `;
 
   const fragmentSrc = `
+    #ifdef GL_FRAGMENT_PRECISION_HIGH
+    precision highp float;
+    #else
     precision mediump float;
+    #endif
 
     uniform vec2 u_res;
     uniform float u_time;
@@ -36,7 +40,9 @@ function initWebGLCoffee(canvas: HTMLCanvasElement): boolean {
     uniform float u_theme;
 
     float hash(vec2 p) {
-      return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);
+      p = fract(p * vec2(123.34, 456.21));
+      p += dot(p, p + 45.32);
+      return fract(p.x * p.y);
     }
 
     float noise(vec2 p) {
@@ -63,12 +69,12 @@ function initWebGLCoffee(canvas: HTMLCanvasElement): boolean {
     }
 
     void main() {
-      vec2 uv = gl_FragCoord.xy / u_res.xy;
-      float aspect = u_res.x / max(u_res.y, 1.0);
-      vec2 p = (uv - 0.5) * vec2(aspect, 1.0);
+      float minDim = max(min(u_res.x, u_res.y), 1.0);
+      vec2 norm = u_res.xy / minDim;
+      vec2 p = (gl_FragCoord.xy - 0.5 * u_res.xy) / minDim;
 
-      vec2 focus = (u_focus - 0.5) * vec2(aspect, 1.0);
-      vec2 mouse = (u_mouse - 0.5) * vec2(aspect, 1.0);
+      vec2 focus = (u_focus - 0.5) * norm;
+      vec2 mouse = (u_mouse - 0.5) * norm;
       float t = u_time * 0.14;
 
       vec2 dFocus = p - focus;
@@ -224,22 +230,21 @@ function initCanvas2DFallback(canvas: HTMLCanvasElement): void {
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
 
-  const drawFallback = () => {
+  const start = performance.now();
+  let rafId: number | null = null;
+
+  const drawFallback = (now = performance.now()) => {
     const w = (canvas.width = Math.max(1, Math.floor(window.innerWidth * 0.5)));
     const h = (canvas.height = Math.max(1, Math.floor(window.innerHeight * 0.5)));
     const isLight = document.documentElement.getAttribute("data-theme") === "light";
+    const t = reducedMotion.matches ? 0 : (now - start) * 0.00045;
+    const cx = w * (focusAnchor.x + Math.sin(t) * 0.06);
+    const cy = h * (1 - focusAnchor.y + Math.cos(t * 0.8) * 0.05);
 
     ctx.fillStyle = isLight ? "#f6f4f1" : "#0b0908";
     ctx.fillRect(0, 0, w, h);
 
-    const grad = ctx.createRadialGradient(
-      w * focusAnchor.x,
-      h * (1 - focusAnchor.y),
-      w * 0.04,
-      w * focusAnchor.x,
-      h * (1 - focusAnchor.y),
-      w * 0.65
-    );
+    const grad = ctx.createRadialGradient(cx, cy, w * 0.04, cx, cy, Math.max(w, h) * 0.65);
     if (isLight) {
       grad.addColorStop(0, "rgba(163, 119, 87, 0.48)");
       grad.addColorStop(0.5, "rgba(215, 200, 184, 0.36)");
@@ -253,24 +258,52 @@ function initCanvas2DFallback(canvas: HTMLCanvasElement): void {
     ctx.fillRect(0, 0, w, h);
   };
 
-  registerRenderSingleFrame(drawFallback);
+  const loop = (now: number) => {
+    if (document.hidden || reducedMotion.matches) {
+      rafId = null;
+      return;
+    }
+    drawFallback(now);
+    rafId = requestAnimationFrame(loop);
+  };
+
+  registerRenderSingleFrame(() => drawFallback(performance.now()));
   drawFallback();
-  window.addEventListener("resize", drawFallback, { passive: true });
+  if (!reducedMotion.matches) {
+    rafId = requestAnimationFrame(loop);
+  }
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden && rafId === null && !reducedMotion.matches) {
+      rafId = requestAnimationFrame(loop);
+    }
+  });
+  window.addEventListener("resize", () => drawFallback(performance.now()), { passive: true });
 }
 
 export function initCoffeeCanvas(): void {
   const canvas = document.querySelector<HTMLCanvasElement>("[data-coffee-canvas]");
   if (!canvas) return;
 
+  const updatePointer = (clientX: number, clientY: number) => {
+    if (reducedMotion.matches) return;
+    const vw = window.innerWidth || 1;
+    const vh = window.innerHeight || 1;
+    pointerTarget.x = clientX / vw;
+    pointerTarget.y = 1.0 - clientY / vh;
+    updateCatTarget(clientX, clientY);
+  };
+
   window.addEventListener(
     "pointermove",
+    (e) => updatePointer(e.clientX, e.clientY),
+    { passive: true }
+  );
+
+  window.addEventListener(
+    "touchmove",
     (e) => {
-      if (reducedMotion.matches) return;
-      const vw = window.innerWidth || 1;
-      const vh = window.innerHeight || 1;
-      pointerTarget.x = e.clientX / vw;
-      pointerTarget.y = 1.0 - e.clientY / vh;
-      updateCatTarget(e.clientX, e.clientY);
+      const touch = e.touches[0];
+      if (touch) updatePointer(touch.clientX, touch.clientY);
     },
     { passive: true }
   );
